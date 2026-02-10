@@ -1,0 +1,121 @@
+/* ═══════════════════════════════════════════════════════════════
+   Mobile Controls & Touch UI
+   Unified under html.is-mobile selector (eliminated duplicate
+   @media(pointer:coarse) rules)
+   ═══════════════════════════════════════════════════════════════ */
+
+#mobile-controls {
+    display: none;
+    position: fixed; inset: 0;
+    pointer-events: none; z-index: 200;
+}
+html.is-mobile #mobile-controls { display: block; }
+
+/* ── Joystick ── */
+.joystick-container {
+    position: absolute;
+    left: var(--joy-pad); bottom: var(--joy-pad);
+    width: var(--joy-size); height: var(--joy-size);
+    pointer-events: auto;
+}
+.joystick-base {
+    width: 100%; height: 100%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(162,155,254,0.15), rgba(108,92,231,0.08));
+    border: 2px solid rgba(162,155,254,0.25);
+    box-shadow: 0 0 20px rgba(108,92,231,0.1);
+}
+.joystick-thumb {
+    position: absolute;
+    width: 50%; height: 50%;
+    top: 25%; left: 25%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(162,155,254,0.6), rgba(108,92,231,0.4));
+    border: 2px solid rgba(255,255,255,0.2);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    transition: transform 50ms ease-out;
+}
+
+/* ── Action Buttons ── */
+.action-buttons {
+    position: absolute;
+    right: 20px; bottom: var(--joy-pad);
+    pointer-events: auto;
+}
+.action-row { display: flex; gap: 12px; }
+.action-btn {
+    width: var(--btn-size); height: var(--btn-size);
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(30,30,60,0.7), rgba(15,15,35,0.85));
+    border: 2px solid rgba(162,155,254,0.3);
+    backdrop-filter: blur(8px);
+    display: grid; place-items: center;
+    font-size: 24px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+    cursor: pointer;
+    transition: transform .1s, box-shadow .1s;
+    -webkit-tap-highlight-color: transparent;
+}
+.action-btn:active { transform: scale(0.92); box-shadow: 0 2px 8px rgba(0,0,0,0.4); }
+.action-btn.mine { border-color: rgba(255,234,167,0.4); }
+.action-btn.place { border-color: rgba(129,236,236,0.4); }
+.action-btn.jump { border-color: rgba(253,121,168,0.4); }
+
+.jump-container {
+    position: absolute;
+    right: calc(20px + var(--btn-size) + 20px + var(--btn-size) + 20px);
+    bottom: calc(var(--joy-pad) + var(--btn-size) + 14px);
+    pointer-events: auto;
+}
+
+/* ── Mobile Crafting/Bag Toggles ── */
+#btn-craft-toggle {
+    position: absolute; top: 45%; right: 10px;
+    width: 48px; height: 48px; border-radius: 50%;
+    background: linear-gradient(135deg, rgba(30,30,60,0.7), rgba(15,15,35,0.85));
+    border: 2px solid rgba(162,155,254,0.3);
+    backdrop-filter: blur(8px);
+    font-size: 22px; color: #fff;
+    display: none; place-items: center;
+    cursor: pointer; z-index: 201;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+}
+html.is-mobile #btn-craft-toggle { display: grid; }
+
+#btn-bag-toggle {
+    position: absolute; top: 60%; right: 10px;
+    width: 48px; height: 48px; border-radius: 50%;
+    background: linear-gradient(135deg, rgba(30,30,60,0.7), rgba(15,15,35,0.85));
+    border: 2px solid rgba(162,155,254,0.3);
+    backdrop-filter: blur(8px);
+    font-size: 22px; color: #fff;
+    display: none; place-items: center;
+    cursor: pointer; z-index: 201;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+}
+html.is-mobile #btn-bag-toggle { display: grid; }
+
+/* ── Landscape Hint ── */
+#rotate-hint {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.9);
+    z-index: 99999;
+    flex-direction: column;
+    align-items: center; justify-content: center;
+    color: white; font-size: 18px;
+}
+#rotate-hint .icon { font-size: 48px; margin-bottom: 16px; animation: rotate-wiggle 2s ease-in-out infinite; }
+@keyframes rotate-wiggle { 0%,100%{transform:rotate(0)} 25%{transform:rotate(90deg)} 75%{transform:rotate(90deg)} }
+
+@media (orientation: portrait) and (max-width: 600px) {
+    html.is-mobile #rotate-hint { display: flex; }
+}
+
+/* ── Mobile-specific HUD adjustments ── */
+html.is-mobile #stats { transform: scale(0.85); transform-origin: top left; }
+html.is-mobile #hotbar { top: 8px; padding: 6px 8px; gap: 4px; }
+html.is-mobile .slot { width: 40px; height: 40px; }
+html.is-mobile .slot canvas { width: 24px; height: 24px; }
+html.is-mobile #info { display: none; }
+html.is-mobile #minimap { width: 100px; height: 65px; }
