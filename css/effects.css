@@ -1,0 +1,50 @@
+/* ═══════════════════════════════════════════════════════════════
+   Visual Effects, Performance Hints, Accessibility
+   Consolidated from multiple blocks; removed most !important
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── Ambient Particles ── */
+#ambient-particles {
+    position: fixed; inset: 0;
+    pointer-events: none; z-index: 50;
+    overflow: hidden;
+}
+
+/* ── Performance Classes ── */
+.low-perf #ambient-particles,
+.low-perf .vfx-layer { display: none; }
+#tu-perf-stats { font-family: monospace; }
+
+/* ── Reduced Motion ── */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms;
+        animation-iteration-count: 1;
+        transition-duration: 0.01ms;
+    }
+    .stat-bar .fill::after { animation: none; }
+    #mining-bar .fill { animation: none; }
+    .joystick-thumb { transition: none; }
+}
+
+html.reduced-motion *,
+html.reduced-motion *::before,
+html.reduced-motion *::after {
+    animation-duration: 0.01ms;
+    animation-iteration-count: 1;
+    transition-duration: 0.01ms;
+}
+
+/* ── Glass Surface Utility ── */
+.glass-surface {
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-bd);
+}
+
+/* ── Contain hints for compositing ── */
+#game { contain: strict; }
+#ui { contain: layout style; }
+#minimap { contain: layout paint; }
+.ux-overlay { contain: layout paint; }
